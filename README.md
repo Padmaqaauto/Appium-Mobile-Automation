@@ -20,6 +20,12 @@ Set `APPIUM_APP_PATH` to an existing APK and start the Appium server before runn
 
 Run the tests with `mvn test`.
 
+## Amazon login test data
+
+The login test reads the `Data` sheet using Excel row 1, column A for the username and column B for the password. Place the private workbook at `src/test/resources/testdata/Amazon.xlsx`, or select another local file with `-Damazon.testdata.path=<path>` or `AMAZON_TESTDATA_PATH`. The credential workbook is ignored by Git; do not commit real credentials.
+
+The test waits for the existing Amazon home search-hint resource ID after sign-in. If the existing CAPTCHA or visible verification markers appear, the test reports a security challenge and does not attempt to solve or bypass it.
+
 ## Continuous integration
 
 The GitHub Actions workflow compiles production and test sources on pushes to `main` and `feature/**`, pull requests targeting `main`, and manual dispatches. It does not execute Appium device tests because those require a configured APK and an available Appium server/emulator.
