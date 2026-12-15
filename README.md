@@ -20,6 +20,10 @@ Set `APPIUM_APP_PATH` to an existing APK and start the Appium server before runn
 
 Run the tests with `mvn test`.
 
+## Continuous integration
+
+The GitHub Actions workflow compiles production and test sources on pushes to `main` and `feature/**`, pull requests targeting `main`, and manual dispatches. It does not execute Appium device tests because those require a configured APK and an available Appium server/emulator.
+
 ## Project layout
 
 - `src/main/java/.../config`: Appium configuration loading and validation.
