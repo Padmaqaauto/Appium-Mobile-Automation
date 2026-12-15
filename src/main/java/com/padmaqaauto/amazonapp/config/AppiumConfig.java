@@ -68,6 +68,22 @@ public final class AppiumConfig {
         return app.toString();
     }
 
+    public String appPackage() {
+        return setting("appium.app.package", "ANDROID_APP_PACKAGE");
+    }
+
+    public String appActivity() {
+        return setting("appium.app.activity", "ANDROID_APP_ACTIVITY");
+    }
+
+    public int adbExecTimeoutMillis() {
+        return positiveIntegerSetting("appium.adb.exec.timeout", "APPIUM_ADB_EXEC_TIMEOUT");
+    }
+
+    public int newCommandTimeoutSeconds() {
+        return positiveIntegerSetting("appium.new.command.timeout", "APPIUM_NEW_COMMAND_TIMEOUT");
+    }
+
     private String setting(String propertyName, String environmentName) {
         String environmentValue = System.getenv(environmentName);
         if (environmentValue != null && !environmentValue.isBlank()) {
@@ -79,5 +95,18 @@ public final class AppiumConfig {
             throw new IllegalStateException("Missing configuration property: " + propertyName);
         }
         return propertyValue.trim();
+    }
+
+    private int positiveIntegerSetting(String propertyName, String environmentName) {
+        String value = setting(propertyName, environmentName);
+        try {
+            int parsedValue = Integer.parseInt(value);
+            if (parsedValue <= 0) {
+                throw new IllegalStateException(propertyName + " must be greater than zero");
+            }
+            return parsedValue;
+        } catch (NumberFormatException e) {
+            throw new IllegalStateException(propertyName + " must be a positive integer", e);
+        }
     }
 }

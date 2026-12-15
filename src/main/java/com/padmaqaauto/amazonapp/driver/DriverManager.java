@@ -25,7 +25,11 @@ public final class DriverManager {
                 .setAutomationName(config.automationName())
                 .setDeviceName(config.deviceName())
                 .setUdid(config.udid())
-                .setApp(config.appPath());
+                .setApp(config.appPath())
+                .setAppPackage(config.appPackage())
+                .setAppActivity(config.appActivity())
+                .amend("appium:adbExecTimeout", config.adbExecTimeoutMillis())
+                .amend("appium:newCommandTimeout", config.newCommandTimeoutSeconds());
 
         String platformVersion = config.platformVersion();
         if (!platformVersion.isBlank()) {

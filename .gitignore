@@ -5,6 +5,9 @@
 # Maven
 target/
 
+# Local Excel test data may contain credentials
+/src/test/resources/testdata/Amazon.xlsx
+
 # Java
 *.class
 
