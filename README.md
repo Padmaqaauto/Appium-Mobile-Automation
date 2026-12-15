@@ -29,7 +29,8 @@ The GitHub Actions workflow compiles production and test sources on pushes to `m
 - `src/main/java/.../config`: Appium configuration loading and validation.
 - `src/main/java/.../driver`: Android driver creation and lifecycle.
 - `src/main/resources`: default Appium configuration.
-- `src/test/java/.../tests`: JUnit test fixtures and scenarios.
+- `src/test/java/.../base`: shared JUnit test lifecycle.
+- `src/test/java/.../tests`: JUnit test scenarios.
 - `src/test/resources`: reserved for test-specific data/configuration when needed.
 - `target/surefire-reports`: Maven Surefire test results.
 
