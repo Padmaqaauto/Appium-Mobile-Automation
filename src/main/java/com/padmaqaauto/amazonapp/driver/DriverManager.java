@@ -3,7 +3,9 @@ package com.padmaqaauto.amazonapp.driver;
 import com.padmaqaauto.amazonapp.config.AppiumConfig;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
+import org.openqa.selenium.WebDriverException;
 
+import java.net.URL;
 import java.util.Optional;
 
 public final class DriverManager {
@@ -30,9 +32,17 @@ public final class DriverManager {
             options.setPlatformVersion(platformVersion);
         }
 
-        AndroidDriver driver = new AndroidDriver(config.serverUrl(), options);
-        DRIVER.set(driver);
-        return driver;
+        URL serverUrl = config.serverUrl();
+        try {
+            AndroidDriver driver = new AndroidDriver(serverUrl, options);
+            DRIVER.set(driver);
+            return driver;
+        } catch (WebDriverException e) {
+            throw new IllegalStateException(
+                    "Unable to initialize an Android session at " + serverUrl
+                            + " for device " + config.deviceName() + " (" + config.udid() + ")",
+                    e);
+        }
     }
 
     public static AndroidDriver getDriver() {

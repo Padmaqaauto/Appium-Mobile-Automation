@@ -1,11 +1,11 @@
-package com.padmaqaauto.amazonapp.tests;
+package com.padmaqaauto.amazonapp.base;
 
 import com.padmaqaauto.amazonapp.driver.DriverManager;
 import io.appium.java_client.android.AndroidDriver;
 import org.junit.After;
 import org.junit.Before;
 
-public abstract class BaseApp {
+public abstract class BaseTest {
     protected AndroidDriver driver;
 
     @Before
@@ -15,7 +15,10 @@ public abstract class BaseApp {
 
     @After
     public void tearDown() {
-        DriverManager.quitDriver();
-        driver = null;
+        try {
+            DriverManager.quitDriver();
+        } finally {
+            driver = null;
+        }
     }
 }
